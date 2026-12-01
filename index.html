@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memos — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.65 system-ui, -apple-system, sans-serif; max-width: 760px; margin: auto; padding: 32px; }
+  h2 { font-size: 21px; margin-top: 32px; }
+  nav { margin-bottom: 24px; }
+  nav a { margin-right: 16px; }
+  .updated { color: GrayText; }
+  section[hidden] { display: none; }
+</style>
+</head>
+<body>
+<nav><a href="#en" data-lang="en">English</a><a href="#ru" data-lang="ru">Русский</a></nav>
+
+<section id="en" lang="en">
+<h1>Memos Privacy Policy</h1>
+<p class="updated">Updated: December 1, 2026</p>
+<h2>Your notes</h2>
+<p>Memo text, categories, statuses, deadlines and tile positions are stored in the app’s local storage. Appearance settings are stored on the device.</p>
+<h2>Data sharing</h2>
+<p>This version has no accounts, sync server, ads, analytics SDKs or tracking. The app doesn’t send memo content to the developer.</p>
+<h2>Backups</h2>
+<p>The operating system may include the app’s data in your iPhone backup according to your Apple settings. This isn’t Memos syncing between devices.</p>
+<h2>Storage and deletion</h2>
+<p>Notes are kept until you delete them. Deleting a memo asks for confirmation. Deleting a category hides it from new memos but keeps it on existing ones. Deleting the app removes its local data; backups are managed separately in iPhone Settings.</p>
+<h2>Export and import</h2>
+<p>When you ask, the app creates a JSON file with your memos and categories. You choose where to save it in the Files app; it may be in cloud storage. Import replaces current memos and categories after the file is checked and you confirm.</p>
+<h2>Permissions</h2>
+<p>Core features don’t need access to contacts, photos, microphone or location. A memo deadline is a calendar mark; no notifications are sent.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:nikswirlo@gmail.com">nikswirlo@gmail.com</a></p>
+</section>
+
+<section id="ru" lang="ru">
+<h1>Политика конфиденциальности Memos</h1>
+<p class="updated">Обновлено: 1 декабря 2026</p>
+<h2>Ваши записи</h2>
+<p>Текст мемо, категории, статусы, сроки и расположение карточек сохраняются в локальном хранилище приложения. Настройки оформления сохраняются на устройстве.</p>
+<h2>Передача данных</h2>
+<p>В текущей версии нет учётных записей, сервера синхронизации, рекламы, аналитических SDK или отслеживания. Приложение не отправляет содержимое мемо разработчику.</p>
+<h2>Резервные копии</h2>
+<p>Операционная система может включать данные приложения в резервную копию iPhone в соответствии с вашими настройками Apple. Это не синхронизация Memos между устройствами.</p>
+<h2>Хранение и удаление</h2>
+<p>Записи хранятся до их удаления пользователем. Удаление мемо требует подтверждения. Удаление категории скрывает её из создания новых мемо, сохраняя у существующих записей. Удаление приложения удаляет его локальные данные; резервными копиями нужно управлять отдельно в настройках iPhone.</p>
+<h2>Экспорт и импорт</h2>
+<p>По вашему действию приложение создаёт JSON-файл с мемо и категориями. Место сохранения выбираете вы в приложении «Файлы»; оно может находиться в облачном хранилище. Импорт заменяет текущие мемо и категории после проверки файла и вашего подтверждения.</p>
+<h2>Разрешения</h2>
+<p>Для основных функций не нужен доступ к контактам, фото, микрофону или геолокации. Срок мемо — календарная отметка, уведомления не отправляются.</p>
+<h2>Контакты</h2>
+<p>Вопросы о конфиденциальности: <a href="mailto:nikswirlo@gmail.com">nikswirlo@gmail.com</a></p>
+</section>
+
+<script>
+  // Показываем один язык: из ссылки (#ru / #en), иначе по языку браузера.
+  function show(lang) {
+    for (const section of document.querySelectorAll("section")) section.hidden = section.id !== lang;
+    document.documentElement.lang = lang;
+  }
+  function pick() {
+    const fromHash = location.hash.slice(1);
+    if (fromHash === "ru" || fromHash === "en") return fromHash;
+    return (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en";
+  }
+  window.addEventListener("hashchange", () => show(pick()));
+  show(pick());
+</script>
+</body>
+</html>
